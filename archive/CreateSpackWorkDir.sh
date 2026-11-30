@@ -60,7 +60,7 @@ develop () {
 }
 
 function spackage {
-  declare -A SPACKMAP=(["Production"]="production" ["KinKal"]="kinkal" ["EventNtuple"]="event-ntuple" ["ArtAnalysis"]="art-analysis")
+  declare -A SPACKMAP=(["Production"]="production" ["KinKal"]="kinkal" ["EventNtuple"]="event-ntuple" ["EventDisplay"]="event-display" ["ArtAnalysis"]="art-analysis")
   GITREPO=${1}
   SPACKAGE=${GITREPO}
   if [ -v SPACKMAP[$GITREPO] ]; then
@@ -129,12 +129,13 @@ if [[ ! -d ${BASEDIR}/${REPODIR} ]]; then
   exit 1
 fi
 
-if [[ ${EXTEND} -ne "true" ]]; then
+if [[ ! ${EXTEND} == "true" ]]; then
   if [[ -d ${BASEDIR}/${SPACKDIR}  ]]; then
     echo "Spack directory ${SPACKDIR} already exists! Move it or remove it first"
     exit 1
   fi
 else
+  echo "Extending existing workdir ${SPACKDIR}"
   if [[ ! -d ${BASEDIR}/${SPACKDIR}  ]]; then
     echo "Spack directory ${SPACKDIR} doesn't exist so can't be extended"
     exit 1
@@ -161,7 +162,7 @@ fi
 # the following defines the spack and smack commands
 source /cvmfs/mu2e.opensciencegrid.org/setupmu2e-art.sh
 
-if [[ ${EXTEND} -ne "true" ]]; then
+if [[ ! ${EXTEND} == "true" ]]; then
   mkdir ${SPACKDIR}
   smack subspack ${SPACKDIR}
 fi
